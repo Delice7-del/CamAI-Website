@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  --camai-primary: #70C9F5;
+  --camai-secondary: #38A9E8;
+  --camai-navy: #102A43;
+  --camai-dark-blue: #174A70;
+  --camai-white: #FFFFFF;
+  --camai-light-bg: #F3F9FD;
+  --camai-body: #526579;
+  --camai-border: #DCECF8;
+}
+
+@theme inline {
+  --color-camai-primary: #70C9F5;
+  --color-camai-secondary: #38A9E8;
+  --color-camai-navy: #102A43;
+  --color-camai-dark-blue: #174A70;
+  --color-camai-light-bg: #F3F9FD;
+  --color-camai-body: #526579;
+  --color-camai-border: #DCECF8;
+  --font-sans: var(--font-lexend), "Lexend", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-lexend), "Lexend", system-ui, -apple-system, sans-serif;
+  background-color: #FFFFFF;
+  color: #102A43;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-lexend), "Lexend", system-ui, -apple-system, sans-serif;
+  color: #526579;
+  background-color: #FFFFFF;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle grid pattern for AI security backdrops */
+.bg-camai-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 169, 232, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 169, 232, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.bg-camai-dots {
+  background-image: radial-gradient(rgba(56, 169, 232, 0.16) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+/* Soft glass card elevation */
+.camai-card-shadow {
+  box-shadow: 0 10px 30px -12px rgba(16, 42, 67, 0.08), 0 4px 12px -4px rgba(56, 169, 232, 0.08);
+}
+
+.camai-card-shadow-hover {
+  box-shadow: 0 20px 44px -14px rgba(16, 42, 67, 0.14), 0 8px 20px -6px rgba(56, 169, 232, 0.18);
+}
+
+@keyframes camai-scan {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(1100%);
+    opacity: 0;
+  }
+}
+
+@keyframes camai-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes camai-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.animate-camai-scan {
+  animation: camai-scan 4.2s ease-in-out infinite;
+}
+
+.animate-camai-float {
+  animation: camai-float 5.5s ease-in-out infinite;
+}
+
+.animate-camai-pulse-ring {
+  animation: camai-pulse-ring 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-camai-scan,
+  .animate-camai-float,
+  .animate-camai-pulse-ring {
+    animation: none !important;
+  }
+}
